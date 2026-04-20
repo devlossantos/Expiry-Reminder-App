@@ -1,0 +1,34 @@
+# =============================================================================
+# Expiry Reminder — Configuration
+# Copy this file to /opt/expiry-reminder/config/config.yaml and fill in values
+# =============================================================================
+
+# ── Microsoft Entra (Azure AD) app credentials ───────────────────────────────
+# See README.md § "Entra App Registration" for full setup steps
+entra:
+  tenant_id:     "xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx"   # Azure AD Tenant ID
+  client_id:     "xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx"   # App (client) ID
+  client_secret: "your-client-secret-value-here"           # Client secret value
+
+# ── Email settings ────────────────────────────────────────────────────────────
+email:
+  # The mailbox the app sends FROM — must be a real mailbox in your tenant
+  # that the Entra app has been granted Mail.Send permission for.
+  sender: "alerts@yourdomain.com"
+
+  # Primary recipient(s) — single address or a list
+  to: "oncall@yourdomain.com"
+  # to:
+  #   - "oncall@yourdomain.com"
+  #   - "devops-lead@yourdomain.com"
+
+  # CC list (optional) — can be empty []
+  cc:
+    - "manager@yourdomain.com"
+    - "it-team@yourdomain.com"
+
+# ── Scheduler ────────────────────────────────────────────────────────────────
+scheduler:
+  # Hour of day (UTC, 24h) to run the daily check.
+  # Tip: pick off-hours so alerts land in inboxes at start of business.
+  check_hour: 7   # 07:00 UTC = 08:00 BST / 09:00 CEST

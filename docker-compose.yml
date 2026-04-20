@@ -1,0 +1,33 @@
+version: "3.8"
+
+services:
+  expiry-reminder:
+    build: .
+    image: expiry-reminder:latest
+    container_name: expiry-reminder
+    restart: unless-stopped
+
+    volumes:
+      # Shared with host CLI — both read/write the same SQLite DB
+      - /opt/expiry-reminder/data:/opt/expiry-reminder/data
+      - /opt/expiry-reminder/config:/opt/expiry-reminder/config:ro   # Config is read-only inside container
+
+    environment:
+      - EXPIRY_CONFIG=/opt/expiry-reminder/config/config.yaml
+      - EXPIRY_DB=/opt/expiry-reminder/data/reminders.db
+      - TZ=UTC   # Change to your timezone if needed, e.g. Europe/Dublin
+
+    # Resource limits — this app is intentionally tiny
+    deploy:
+      resources:
+        limits:
+          cpus: "0.10"
+          memory: 64M
+        reservations:
+          memory: 32M
+
+    logging:
+      driver: "json-file"
+      options:
+        max-size: "5m"
+        max-file: "3"
